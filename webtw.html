@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Web with Gallery</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f6f8;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: #d25da9;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: #eef2ff;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #c64889;
+      color: white;
+      cursor: pointer;
+    }
+
+    nav button:hover {
+      background: #4338ca;
+    }
+
+    section {
+      padding: 40px 20px;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: white;
+      margin: 15px auto;
+      padding: 20px;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery img {
+      width: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+    
+    }
+
+    footer {
+      background: #eef2ff;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+
+    <h1>Hello, Welcome to Website Coba-Coba Atika </h1>
+    <p>Halaman ini berisi coba coba yang dilakukan atika jadi ini hanya coba-coba, 
+      sekali lagi ini hanya tempat belajar atika, untuk kritik dan saran diperbolehkan. Cmiww
+    :</p>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <button onclick="goTo('home')">Home</button>
+    <button onclick="goTo('gallery')">Gallery</button>
+    <button onclick="goTo('services')">Services</button>
+    <button onclick="goTo('contact')">Contact</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home">
+    <h2>Home</h2>
+    <div class=" card bg-border border-white 600 font-semibold text-justify text wrap animate__animated animate__zoomIn">
+      <p>Halo! Aku Atika Tri Wardani, Gadis kecil yang bercita-cita menjadi mermaid yang bisa blubub blubub ini selalu konsisten terhadap cita-citanya, penyuka drakor terutama drakor yang ada ji chang wooknya ini sedang mencoba
+        belajar codingan, semoga dari proses belajarnya gadis kecil ini tidak jadi botak hihi.  
+        </p>
+        <h1>Selamat melihat-lihat!</h1>
+    </div>
+  </section>
+
+  <!-- GALLERY (REPLACE ABOUT) -->
+  <section id="gallery">
+    <h2>Photo Gallery</h2>
+
+    <input type="file" accept="image/*" multiple onchange="loadImages(event)">
+    
+    <div class="gallery" id="galleryContainer"></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>Services</h2>
+    <div class="card">Peta UKL UPL</div>
+    <div class="card">Data Entry</div>
+    <div class="card">Dokumen Amdal</div>
+  
+    
+  </nav>
+
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p>Email: atikawardani@gmail.com</p>
+      <p>Phone: 082313401001/p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 My Website</p>
+  </footer>
+
+  <script>
+    function goTo(sectionId) {
+      document.getElementById(sectionId).scrollIntoView();
+    }
+
+    function loadImages(event) {
+      const container = document.getElementById('galleryContainer');
+      const files = event.target.files;
+
+      for (let file of files) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        container.appendChild(img);
+      }
+    }
+  </script>
+
+</body>
+</html>
